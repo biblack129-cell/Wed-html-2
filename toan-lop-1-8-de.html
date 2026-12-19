@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Toán Lớp 1 — 8 Đề Trắc Nghiệm & Tự Luận</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #273549;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.14);
+        --success: #22c55e;
+        --success-soft: rgba(34, 197, 94, 0.14);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --warning: #fbbf24;
+        --warning-soft: rgba(251, 191, 36, 0.14);
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 72px;
+    }
+
+    header.app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill.timer {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: transparent;
+    }
+
+    .exam-selector {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .exam-selector {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+    }
+
+    .exam-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .exam-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .exam-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      flex: 1 1 240px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #06b6d4);
+      transition: width 0.25s ease;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.btn:hover {
+      background: var(--surface-2);
+    }
+
+    button.btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.btn.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.btn.success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    button.btn.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .exam-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .exam-banner h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .exam-banner .sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .score-big {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.correct {
+      border-color: var(--success);
+      background: linear-gradient(0deg, var(--success-soft), var(--surface) 45%);
+    }
+
+    .q-card.wrong {
+      border-color: var(--danger);
+      background: linear-gradient(0deg, var(--danger-soft), var(--surface) 45%);
+    }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-status {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .q-status.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .q-status.bad {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .q-prompt {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .q-visual {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .fill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .fill-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .fill-item input, .fill-item select {
+      width: 86px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .tf-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .match-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .match-item.picked {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .match-item.paired {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+
+    .history-panel {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .history-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Toán Lớp 1 — Bộ 8 Đề Ôn Tập</h1>
+          <p>Trắc nghiệm, điền số/dấu, Đúng/Sai &amp; ghép cặp • Tự động đảo ngược ngẫu nhiên khi nộp bài</p>
+        </div>
+        <div class="status-pills">
+          <span class="pill timer" id="timerPill">⏱ 00:00</span>
+          <span class="pill" id="modePill">Đang làm bài</span>
+        </div>
+      </div>
+
+      <div class="exam-selector" id="examSelector"></div>
+
+      <div class="toolbar">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressText">Đã làm: 0 / 0 câu</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="shuffleBtn" type="button">🔀 Đảo đề</button>
+          <button class="btn warn" id="resetBtn" type="button">↺ Làm lại</button>
+          <button class="btn success" id="submitBtn" type="button">✓ Nộp bài &amp; Chấm điểm</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="exam-banner" id="examBanner"></section>
+
+    <section class="result-card" id="resultCard">
+      <div class="result-top">
+        <div>
+          <div style="font-size:0.84rem;color:var(--muted);font-weight:700;">KẾT QUẢ BÀI THI</div>
+          <div class="score-big" id="scoreText">0 / 10 điểm</div>
+          <div style="font-size:0.86rem;color:var(--muted);" id="reverseNotice"></div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="toggleOrderBtn" type="button">↕️ Đảo ngược ngẫu nhiên lại</button>
+          <button class="btn" id="retryBtn" type="button">↺ Thi lại đề này</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="question-list" id="questionList"></main>
+
+    <section class="history-panel">
+      <h3>
+        <span>Lịch sử làm bài (localStorage)</span>
+        <button class="btn" id="clearHistoryBtn" type="button" style="padding:5px 10px;font-size:0.78rem;">Xóa lịch sử</button>
+      </h3>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * Dữ liệu 8 đề ôn tập Toán Lớp 1 tổng hợp từ 8 ảnh đính kèm.
+     * Hỗ trợ 4 dạng câu hỏi:
+     * - mcq: Trắc nghiệm A/B/C/D
+     * - fill: Điền số / dấu / chuỗi số
+     * - tf: Đúng (Đ) / Sai (S)
+     * - match: Ghép cặp / Nối phép tính cùng kết quả
+     */
+    const EXAMS = [
+      {
+        id: 1,
+        title: "Đề 1 — Tự luận cuối kì 1 (1000170525.jpg)",
+        desc: "Tính, điền dấu, sắp xếp số, tháp số, xem tranh viết phép tính & đếm hình.",
+        questions: [
+          {
+            id: "e1-q1",
+            label: "Bài 1 (1 điểm)",
+            type: "fill",
+            prompt: "Tính kết quả các phép tính sau:",
+            items: [
+              { key: "a", text: "5 + 4 =", answer: "9" },
+              { key: "b", text: "7 - 3 =", answer: "4" },
+              { key: "c", text: "1 + 6 =", answer: "7" },
+              { key: "d", text: "10 - 8 =", answer: "2" }
+            ],
+            explain: "5+4=9; 7-3=4; 1+6=7; 10-8=2."
+          },
+          {
+            id: "e1-q2",
+            label: "Bài 2 (1 điểm)",
+            type: "fill",
+            prompt: "Điền dấu <, >, = thích hợp:",
+            items: [
+              { key: "a", text: "2 + 3 ... 6 - 1", answer: "=" },
+              { key: "b", text: "7 - 1 ... 7 + 1", answer: "<" },
+              { key: "c", text: "4 + 2 ... 2 + 4", answer: "=" },
+              { key: "d", text: "8 - 3 ... 8 - 5", answer: ">" }
+            ],
+            explain: "2+3=5 và 6-1=5 (=); 6<8 (<); 6=6 (=); 5>3 (>)."
+          },
+          {
+            id: "e1-q3",
+            label: "Bài 3 (1 điểm)",
+            type: "fill",
+            prompt: "Cho các số 5, 6, 3, 10. Trả lời các yêu cầu:",
+            items: [
+              { key: "order", text: "Lớn đến bé (vd: 10,6,5,3)", answer: "10,6,5,3" },
+              { key: "max", text: "Số lớn nhất", answer: "10" },
+              { key: "min", text: "Số bé nhất", answer: "3" }
+            ],
+            explain: "Thứ tự từ lớn đến bé: 10, 6, 5, 3. Lớn nhất: 10; Bé nhất: 3."
+          },
+          {
+            id: "e1-q4",
+            label: "Bài 4 (1 điểm)",
+            type: "fill",
+            prompt: "Tháp số (cột 1 có 7, 4, 1, 3; cột 2 có 3, 6, 2) — điền số còn thiếu:",
+            items: [
+              { key: "c1_mid", text: "Cột 1 ô cạnh 4 (7-4)", answer: "3" },
+              { key: "c1_bot", text: "Cột 1 ô cuối (4-1)", answer: "3" },
+              { key: "c2_top", text: "Cột 2 đỉnh (3+6)", answer: "9" },
+              { key: "c2_l", text: "Cột 2 trái (3-2)", answer: "1" },
+              { key: "c2_r", text: "Cột 2 phải (6-2)", answer: "4" }
+            ],
+            explain: "Tổng hai ô dưới bằng ô trên: 4+3=7, 1+3=4; bên phải: 3+6=9, 1+2=3, 2+4=6."
+          },
+          {
+            id: "e1-q5",
+            label: "Bài 5 (2 điểm)",
+            type: "fill",
+            prompt: "Xem tranh viết phép tính (gợi ý: 5 bạn/xe, 5 vịt + 1 vịt):",
+            items: [
+              { key: "p1", text: "Người & xe (5)", answer: "5" },
+              { key: "p2", text: "Tổng vịt (5 + 1)", answer: "6" }
+            ],
+            explain: "Có 5 bạn/xe ở trạm; đàn vịt có 5 con dưới ao và 1 con trên bờ, tổng 6 con."
+          },
+          {
+            id: "e1-q6",
+            label: "Bài 6 (1 điểm)",
+            type: "fill",
+            prompt: "Đếm hình tam giác và hình vuông trong hình vẽ:",
+            items: [
+              { key: "tri", text: "Số hình tam giác", answer: "5" },
+              { key: "sq", text: "Số hình vuông", answer: "2" }
+            ],
+            explain: "Hình ghép gồm 1 hình vuông trái (chia 2 tam giác) và 1 hình vuông phải (chia 4 tam giác nhỏ, ghép thành tam giác), tổng 5 tam giác và 2 vuông."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Đề 2 — Kiểm tra giữa kì 1 - Đề 12 (1000170520.jpg)",
+        desc: "Đếm hình, so sánh, số liền trước/sau, tính, chuỗi phép tính & nối phép tính.",
+        questions: [
+          {
+            id: "e2-q1",
+            label: "Bài 1",
+            type: "fill",
+            prompt: "Đếm số lượng từng loại hình (bút chì, kem, hoa, bóng):",
+            items: [
+              { key: "pen", text: "Bút chì", answer: "6" },
+              { key: "ice", text: "Kem", answer: "8" },
+              { key: "flw", text: "Hoa", answer: "6" },
+              { key: "ball", text: "Bóng", answer: "4" }
+            ],
+            explain: "Đếm lần lượt: 6 bút chì, 8 cây kem, 6 bông hoa, 4 quả bóng."
+          },
+          {
+            id: "e2-q2",
+            label: "Bài 2",
+            type: "mcq",
+            prompt: "Dấu cần điền vào chỗ chấm là: 7 + 2 ... 9 + 1",
+            options: ["A. >", "B. <", "C. ="],
+            answer: "B. <",
+            explain: "7 + 2 = 9; 9 + 1 = 10. Vì 9 < 10 nên chọn B."
+          },
+          {
+            id: "e2-q3",
+            label: "Bài 3",
+            type: "mcq",
+            prompt: "Số liền trước số 8 là số:",
+            options: ["A. 8", "B. 7", "C. 2", "D. 5"],
+            answer: "B. 7",
+   
